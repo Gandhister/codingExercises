@@ -1,0 +1,100 @@
+package iteration;
+
+/**
+ * 
+ * @author paul sarazin ساراكينوس
+*/
+
+/*
+ITR-E4
+Gefüllte Raute
+Lernziel:
+Programmierung von Schleifen
+
+Programmieren Sie eine Klasse Raute, die eine Klassenmethode enthält, die eine gefüllte Raute am Bildschirm ausgibt, etwa so:
+
+    *
+
+   ***
+
+  *****
+
+ *******
+
+*********
+
+ *******
+
+  *****
+
+   ***
+
+    *
+
+Abb.: Ergebnis ITR-02
+
+Das zu verwendende Muster – z. B. * und die Größe der Raute – sollen der Klassenmethode als Parameter übergeben 
+werden.
+
+Erstellen Sie ein Hauptprogramm mit dem Namen RauteTest.java. Testen Sie die Methode der Klasse Raute mit 
+verschiedenen Parametern in der main-Methode des Hauptprogramms RauteTest.
+*/
+
+public class Raute {
+	
+	private final char muster = '#'; // Wenn Raute, dann schon Raute   (:
+	private int groesse;
+	
+	public char getMuster() {
+		return muster;
+	}
+	
+	public int getGroesse() {
+		return groesse;
+	}
+	
+	public void setGroesse(int groesse) {
+		this.groesse = groesse;
+	}
+
+	
+	public static void rauteZeichnen_4(char zeichen, int dimension) {
+		
+		// um sicherzustellen, dass die Zahl nicht unterhalb von 3 liegt (zusammen mit der nächsten Verzweigung 
+		// zumindest):
+		if(dimension <= 1) {
+			System.out.println("So ist keine Raute möglich. Bitte geben Sie eine Zahl größer als eins ein.");
+			return;
+		}
+		// um sicherzustellen, dass mensch mit einer ungeraden Zahl zu tun hat
+		// und dass dies nicht negativ ist:
+		if(dimension % 2 == 0) {
+			dimension += 1; // -1
+
+		}
+		
+		for(int i = 0; i < dimension; i++) {
+			for(int j = 0; j < dimension; j++) {
+				if(i +j >= dimension/2 && i + j < 3 * dimension / 2 
+						&& Math.abs(j - i) <= dimension / 2 ) { 
+					System.out.print(zeichen);
+				} else {
+					System.out.print(' ');
+				/*
+				Mir ist Folgendes bewusst:
+				**Trailing spaces are printed.**  
+  				The inner loops print `' '` for non-star positions, so lines can contain trailing spaces. That 
+  				can matter for visual comparison or automated tests.
+				*/
+				}
+			}
+			System.out.println();
+		}
+	}
+	
+	public static void main(String args[]) {
+		
+		rauteZeichnen_4(raute.muster, 8);
+	}
+	
+}
