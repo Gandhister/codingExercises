@@ -1,0 +1,90 @@
+package iteration;
+
+/**
+ * 
+ * @author paulsarazin
+ *
+ */
+
+/*
+Schreiben Sie eine Klasse Mathematik mit den folgenden Methoden:
+
+public static double wurzel(double radikant)
+Die Methode soll die Quadratwurzel aus radikant ziehen, allerdings nicht mit Hilfe der Methoden 
+aus der Klasse Math, sondern nach folgendem Verfahren, bei dem die Wurzel zwischen einer unteren 
+und einer oberen Grenze liegt, die sich immer weiter aufeinander zubewegen:
+
+Ist radikant größer oder gleich 1, wählen sie 1 als untere und radikant als obere Grenze. Ist 
+radikant kleiner als 1, vertauschen Sie obere und untere Grenze.
+
+Berechnen Sie die Mitte zwischen unterer und oberer Grenze.
+
+Ist diese Mitte zu groß (weil Mitte² größer als radikant ist), nehmen Sie sie als neue obere 
+Grenze. Ist sie zu klein, nehmen Sie sie als neue untere Grenze.
+
+Wiederholen Sie diesen Vorgang, bis die gefundene Mitte genau genug ist, also bis Mitte² nur noch
+um höchstens 0,001 von radikant abweicht.
+Geben Sie die gefundene Mitte, die sehr genau an der echten Wurzel liegen sollte, zurück.
+public static void main(String[] args)
+
+Im Hauptprogramm soll der Benutzer oder die Benutzerin eine Zahl eingeben, deren Wurzel 
+berechnet werden soll. Wird eine negative Zahl eingegeben, geben Sie eine Fehlermeldung aus und 
+wiederholen Sie die Eingabe der Zahl.
+*/
+
+public class Mathematik {
+	
+	public static void main(String[] args) {
+		
+		System.out.println("Mathematik.wurzel(16): " + Mathematik.wurzel(16));
+		
+	}
+	
+	public static double wurzel(double radikant) {
+		
+		if(radikant < 0) {
+			System.out.println("Bitte geben Sie eine positive Zahl ein");
+		} // wahrscheinlich sollte die Überprüfung in die main-Methode gepackt werden, aber gut ...
+		
+		double lowerBound = 0.0;
+		double upperBound = 0.0;
+		double middle = 0.0;
+		
+		if(radikant <= 1) {
+			lowerBound = radikant;
+			upperBound = 1;
+		} else {
+			lowerBound = 1;
+			upperBound = radikant;
+		}
+		
+		middle = (upperBound - lowerBound) / 2 + lowerBound; // + lowerBound
+		System.out.println("middle before the while loop = " + middle);
+		
+		while(middle - Math.sqrt(radikant) > 0 || Math.sqrt(radikant) - middle > 0 
+				|| Math.sqrt(radikant) - middle >= 0.001 || middle - Math.sqrt(radikant) >= 0.001) { 
+			
+			System.out.println("middle in the while loop before checking condition = " + middle);
+			
+			if(Math.sqrt(radikant) - middle >= 0 && (Math.sqrt(radikant) - middle) <= 0.001 // || ( (middle - Math.sqrt(radikant)) <= 0.001)
+					 ) {
+				System.out.println("reached the break statement and middle = " + middle);
+				break;
+			}
+			
+			if(Math.pow(middle, 2) > radikant) {
+				System.out.println("middle in the while loop and if = " + middle);
+				upperBound = middle;
+				middle = (upperBound - lowerBound) / 2 + lowerBound; // still an infinite loop
+			} else if(Math.pow(middle, 2) < radikant) {
+				lowerBound = middle;
+				middle = (upperBound - lowerBound) / 2 + lowerBound; // still an infinite loop
+			}
+			
+			
+			
+		}
+		return middle;
+	}
+
+}
