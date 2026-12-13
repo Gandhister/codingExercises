@@ -1,0 +1,72 @@
+// Work in progress:
+
+/*
+ This problem was asked by Twitter.
+
+Given a string, sort it in decreasing order based on the frequency of characters. If there are multiple possible 
+solutions, return any of them.
+
+For example, given the string tweet, return tteew. eettw would also be acceptable.
+*/
+
+/*
+**
+*@author paulsarazin
+*
+*/
+
+package easy_e;
+
+import java.util.HashMap;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Collections;
+
+public class DecreasingFrequency {
+
+	
+	public static void main(String[] args) {
+		
+		String tweet = "tweet";
+		String startseite = "startseite";
+		
+		DecreasingFrequency.checkFreq(tweet);
+		DecreasingFrequency.checkFreq(startseite);
+
+		
+	}
+	
+	public static void checkFreq(String ding) { // String HashMap
+		
+		HashMap<Character, Integer> chars = new HashMap<Character, Integer>();
+		LinkedHashMap<Character, Integer> sortedChars = new LinkedHashMap<>();
+		ArrayList<Integer> temp = new ArrayList<>();
+
+
+		for(int i = 0; i < ding.length(); i++) {
+			chars.put(ding.charAt(i), chars.containsKey(ding.charAt(i)) ? chars.get(ding.charAt(i))+ 1 : 1);
+		}
+		
+		for(Map.Entry<Character, Integer> entry : chars.entrySet()) {
+			temp.add(entry.getValue());
+		}
+		Collections.sort(temp); 
+		for(int i = 0, j = temp.size(); i < temp.size(); i++, j--) {
+			temp.set(i, j);
+		}
+		// probably the last loop above can be handled in another loop, i.e. one less pass
+
+		for(int num : temp) {
+			for(Map.Entry<Character, Integer> entry : chars.entrySet()) {
+				if(entry.getValue().equals(num)) {
+					sortedChars.put(entry.getKey(), num);
+				}
+			}
+		}
+		
+		System.out.println(sortedChars);
+		
+	}
+	
+}
