@@ -1,0 +1,60 @@
+/*
+ 27.9.2024
+Run-length encoding is a fast and simple method of encoding strings. The basic idea is to 
+represent repeated successive characters as a single count and character. For example, the 
+string "AAAABBBCCDAA" would be encoded as "4A3B2C1D2A".
+
+Implement run-length encoding and decoding. You can assume the string to be encoded have no digits
+and consists solely of alphabetic characters. You can assume the string to be decoded is valid.
+ * */
+
+public class RunLengthEncoding {
+	
+	public static void main(String[] args) {
+		String test = new String("AAAABBBCCDAA");
+		System.out.println(runLenEncod(test));
+		System.out.println();
+		String test_2 = "";
+		System.out.println(runLenEncod(test_2));
+		System.out.println();
+		String test_3 = "C";
+		System.out.println(runLenEncod(test_3));	
+	}
+
+	public static String runLenEncod(String chars) {
+		
+		String code = "";
+
+		if(chars.length() <=0) {
+			// System.out.println("Invalid input. Input word must be at least one character long");
+			// IllegalArgumentException;
+			return code;
+		} else if(chars.length() == 1) {
+			code = "1" + chars.charAt(0);
+			return code;
+		} else {
+			chars += '_'; 
+			/*the input is guaranteed to contain only alphabetic characters, so _ is safe as a sentinel; if that 
+			guarantee changes, this sentinel must change too.*/
+		}
+		
+		int count = 1; // 0 
+		int i = 1;
+		
+		boolean validInd = i - 1 >= 0 && i < chars.length() - 1;
+
+		for(i = 1; i < chars.length(); i++) { 
+				
+			if(validInd && chars.charAt(i) == chars.charAt(i - 1)) {
+				count += 1;
+			} else if(validInd && chars.charAt(i) != chars.charAt(i - 1)) {
+				code += "" + count + chars.charAt(i - 1); 
+				count = 1; // 0
+			} 
+			
+			}
+
+		return code;
+	}
+	
+}
