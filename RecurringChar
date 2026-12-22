@@ -1,0 +1,114 @@
+package easy_e;
+
+import java.util.HashSet;
+/*
+14.6.2026
+Given a string, return the first recurring character in it, or null if there is no recurring character.
+
+For example, given the string "acbbac", return "b". Given the string "abcdef", return null.
+*/
+
+public class RecurringChar {
+
+	
+	public static void main(String[] args) {
+		String test = "acbbac";
+		String test_2 = "abcdef";
+		
+		System.out.println("indexOf()_method, recChar_smallestGap(test): " + recChar_smallestGap(test));
+		System.out.println("indexOf()_method, recChar_smallestGap(test_2): " + recChar_smallestGap(test_2));
+		
+		System.out.println("HashSet_method: " + recChar_firstRec(test));
+	}
+	
+	
+	// finds the first recurring ASCII character in a String which recurs, using HashSet
+	// the method does not distinguish between a space repeating and no recurrence found: not ideal, but life’s 
+	// too short …
+	/**
+	 * @throws NullPointer Exception
+	 * */
+	public static char recChar_firstRec(String string) {
+		
+		
+		HashSet<Character> chars = new HashSet<>();
+		
+		for(int i = 0; i < string.length(); i++) {
+			if( ((int) string.charAt(i) < 65 || (int) string.charAt(i) > 90) && ((int) string.charAt(i) < 97 
+					|| (int) string.charAt(i) > 122)) {
+				continue;
+			}
+			if(chars.add(string.charAt(i)) == false) {
+				return string.charAt(i);
+			} else {
+				chars.add(string.charAt(i));
+			}
+			
+			/*
+			chars.contains(charAt(i)) followed by add does two hash lookups per iteration and boxes twice. Minor; and note as
+			an API fact that Set.add returns false when the element is already present, which is the conventional way to do 
+			this in one call — mentioning it, not writing it for you.*/
+			/* if(chars.contains(string.charAt(i)) ){
+				return string.charAt(i);
+			} else {
+				chars.add(string.charAt(i)); 
+				} */
+
+			}
+
+		
+		return ' '; 
+	}
+	
+	// finds the first character in a String which recurs, using indexOf(char, offset)
+	/**
+	 * @throws NullPointerException
+	 * */
+	public static char recChar_firstRecurring(String sting) {
+		
+		char sought = ' ';
+		
+		for(int i = 0; i < sting.length(); i++) {
+			if(sting.indexOf(sting.charAt(i), i+1) != -1) {
+				sought = sting.charAt(i);
+			}
+		}
+		
+		return sought;
+	}
+	
+	// returns the character with the shortest gap between its two occurrences
+	/**
+	 * @throws NullPointerException
+	 * */
+	public static char recChar_smallestGap(String string) {
+		
+		string = string.toLowerCase();
+		
+		if(string.length() <= 1) {
+			return ' ';
+		}
+		
+		char candidate = ' ';
+		int candidateDist = Integer.MAX_VALUE;
+		char sought = ' ';
+		int minDist = Integer.MAX_VALUE;
+		
+		for(int i = 0; i < string.length(); i++) {
+			if(string.indexOf(string.charAt(i), i + 1) != -1) {
+				candidate = string.charAt(i);
+
+				candidateDist = string.indexOf(candidate, i + 1) - i;
+				if(candidateDist < minDist) {
+					sought = string.charAt(i);
+					minDist = candidateDist;
+				}
+			} else {
+				continue;
+			}
+		}
+		
+		return sought;
+	}
+	
+}
