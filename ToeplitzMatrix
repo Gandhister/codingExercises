@@ -28,8 +28,9 @@ public class ToeplitzMatrix {
 	
 	public static boolean toeplitzCheck(int[][] matrix) {
 		
-		// Is there any need to explicitly deal with the case of an empty array?
-		// Surely that would fall through the loop anyway and thus return false
+		if(matrix.length == 0) {
+			return false;
+		}
 		
 		for(int i = 0; i < matrix.length; i++) {
 			for(int j = 0; j < matrix[i].length; j++) {
