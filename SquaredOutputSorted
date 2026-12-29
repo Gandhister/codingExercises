@@ -1,0 +1,38 @@
+/*
+25.3.2026
+
+Given a sorted list of integers, square the elements and give the output in sorted order.
+
+For example, given [-9, -2, 0, 2, 3], return [0, 4, 4, 9, 81].
+*/
+
+import java.util.Arrays;
+
+public class SquaredOutputSorted {
+
+	public static void main(String args[]) {
+		
+		long[] ints = {-9, -2, 0, 2, 3};
+		System.out.println("" + Arrays.toString(squaredAndSorted(ints)));
+		
+	}
+	
+	
+	public static long[] squaredAndSorted(long[] bases) {
+		
+		long[] sorted = new long[bases.length];
+
+		if(bases.length == 0) {
+			return sorted;
+		} 
+		
+		for(int i = 0; i < bases.length; i++) {
+			sorted[i] = (long) Math.pow(bases[i], 2);
+		}
+		
+		Arrays.sort(sorted);
+		
+		return sorted;
+	}
+	
+}
