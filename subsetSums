@@ -1,0 +1,39 @@
+/*
+Given a sorted array, find the smallest positive integer that is not the sum of a subset of the array.
+
+For example, for the input [1, 2, 3, 10], you should return 7.
+
+Do this in O(N) time.
+*/
+
+
+public class subSetSum {
+
+	public static void main(String[] args) {
+		
+		int[] input = {1, 2, 3, 10};
+    
+		System.out.println("smallestInt(): " + smallestInt(input));
+    
+	}
+	
+	public static int smallestInt(int[] arr) {
+		
+		if(arr.length == 0) {
+			return 0;
+		}
+		
+		int reach = 1; // arr[0];
+		
+		for(int i = 0; i < arr.length; i++) {
+			if(arr[i] > reach) {
+				return reach;
+			} else { // if(arr[i] <= reach)
+				reach += arr[i];
+			}
+		}
+		
+		return reach;
+	}
+
+}
